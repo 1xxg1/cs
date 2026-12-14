@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="DeepSeek-V4.1-Flash-1017 与 GPT-6.3-Astra 双模型接入服务。天卡 5 元，周卡 28 元；套餐与服务规则请在开通前确认。">
+  <title>DeepSeek-V4.1-Flash-1017 + GPT-6.3-Astra｜双模型接入服务</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fc;
+      --surface: #fff;
+      --ink: #182230;
+      --muted: #657286;
+      --line: #e4e9f1;
+      --brand: #315fce;
+      --brand-dark: #244da9;
+      --brand-soft: #edf3ff;
+      --green: #177245;
+      --green-soft: #edf8f1;
+      --radius: 18px;
+      --shadow: 0 16px 48px rgba(28, 46, 78, .08);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; font-weight: 700; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; flex: none;
+      border-radius: 11px; background: var(--brand); color: white; font-weight: 800;
+    }
+    .brand-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .footer a:hover { color: var(--brand); }
+    .button {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border: 1px solid transparent; border-radius: 11px;
+      font-weight: 650; cursor: pointer; transition: background .18s, transform .18s, border-color .18s;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--brand); color: #fff; }
+    .button-primary:hover { background: var(--brand-dark); }
+    .button-secondary { color: var(--ink); background: #fff; border-color: var(--line); }
+    .button-secondary:hover { border-color: #b9c8e0; background: #fbfcff; }
+    :focus-visible { outline: 3px solid rgba(49,95,206,.35); outline-offset: 3px; }
+
+    .hero { padding: 70px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--brand); font-size: 13px; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #31a66b; }
+    h1 { max-width: 690px; margin: 14px 0 16px; font-size: clamp(34px, 5vw, 54px); line-height: 1.13; letter-spacing: -.04em; }
+    .hero-copy { max-width: 620px; margin: 0; color: var(--muted); font-size: 17px; }
+    .hero-copy strong { color: var(--ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
+    .disclosure-inline { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
+    .quick-card { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .quick-title { margin: 0 0 15px; font-size: 14px; color: var(--muted); font-weight: 600; }
+    .quick-price { display: flex; align-items: baseline; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .quick-price:first-of-type { border-top: 0; padding-top: 0; }
+    .quick-price strong { font-size: 26px; letter-spacing: -.03em; }
+    .quick-price span { color: var(--muted); font-size: 14px; }
+    .quick-card .button { width: 100%; margin-top: 12px; }
+    .model-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; min-width: 0; }
+    .model-set-label { flex: 0 0 100%; color: var(--muted); font-size: 13px; }
+    .model-chip { max-width: 100%; padding: 5px 10px; border: 1px solid #dbe4f1; border-radius: 999px; background: #f5f8fd; color: #34455f; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+    .plan-models { margin: 0 0 17px; }
+    .plan-models .model-set-label { color: var(--muted); }
+    .model-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .model-note-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .model-note-card h3 { margin: 0 0 12px; font-size: 17px; overflow-wrap: anywhere; }
+    .model-note-card ul { display: grid; gap: 10px; margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .model-note-card li { padding-left: 2px; overflow-wrap: anywhere; }
+    .model-note-card li::marker { color: var(--brand); }
+    .model-note-card.warning { border-color: #f0d9a8; background: #fffaf0; }
+    .model-note-card.warning li::marker { color: #a66a00; }
+    .model-note-footnote { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+
+    .section { padding: 48px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 24px; }
+    .section-heading h2 { margin: 0 0 7px; font-size: clamp(24px, 3.5vw, 32px); line-height: 1.25; letter-spacing: -.025em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .plan { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .plan.featured { border: 2px solid #9db6ef; padding: 25px; box-shadow: 0 12px 36px rgba(49,95,206,.09); }
+    .plan-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .plan h3 { margin: 0; font-size: 18px; }
+    .plan-label { color: var(--muted); font-size: 13px; }
+    .tag { padding: 4px 9px; border-radius: 99px; color: var(--brand); background: var(--brand-soft); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .price { margin: 15px 0 3px; font-size: 39px; font-weight: 750; line-height: 1.15; letter-spacing: -.04em; }
+    .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .plan-desc { min-height: 28px; margin: 0 0 17px; color: var(--muted); font-size: 14px; }
+    .plan ul { display: grid; gap: 9px; padding: 0; margin: 0 0 22px; list-style: none; font-size: 14px; }
+    .plan li { display: flex; gap: 9px; align-items: flex-start; }
+    .plan li::before { content: "✓"; color: var(--green); font-weight: 800; }
+    .plan .button { width: 100%; }
+    .note-box { margin-top: 18px; padding: 14px 16px; border: 1px solid #dce7fb; border-radius: 13px; background: #f1f6ff; color: #40536f; font-size: 13px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .step { display: flex; gap: 13px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .step-number { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-weight: 750; }
+    .step h3 { margin: 1px 0 3px; font-size: 15px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .policy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .policy-card { padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .policy-card h3 { margin: 0 0 7px; font-size: 16px; }
+    .policy-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .policy-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .faq { max-width: 820px; display: grid; gap: 10px; }
+    details { padding: 0 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    summary { position: relative; padding: 16px 28px 16px 0; cursor: pointer; list-style: none; font-weight: 650; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: var(--brand); font-size: 21px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    .answer { padding: 0 0 17px; color: var(--muted); font-size: 14px; }
+    .answer p { margin: 0 0 8px; }
+    .answer p:last-child { margin-bottom: 0; }
+
+    .contact { margin: 30px auto 52px; padding: clamp(22px, 4vw, 34px); border-radius: var(--radius); background: #192a46; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 22px; }
+    .contact > div { min-width: 0; }
+    .contact h2 { margin: 0 0 5px; font-size: clamp(19px, 2.4vw, 22px); line-height: 1.35; }
+    .contact p { margin: 0; color: #c4cfdf; font-size: 14px; }
+    .contact .button { min-width: 160px; background: #fff; color: #192a46; white-space: nowrap; }
+    .qq-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 9px; color: #d7e2f4; font-size: 13px; overflow-wrap: anywhere; }
+    .model-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; min-width: 0; }
+    .model-label { margin-right: 2px; color: #c4cfdf; font-size: 13px; }
+    .model-tag { max-width: 100%; padding: 5px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.08); color: #fff; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+    .copy-button { padding: 0; border: 0; background: transparent; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .footer { padding: 22px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; color: #46556b; font-size: 13px; }
+    .footer p { margin: 0; }
+    .toast { position: fixed; z-index: 10; left: 50%; bottom: 22px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 10px; color: #fff; background: #17243a; box-shadow: var(--shadow); transition: .2s; font-size: 14px; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 760px) {
+      .nav { min-height: 60px; }
+      .nav-links { display: none; }
+      .nav .button { min-height: 39px; padding: 7px 12px; font-size: 13px; }
+      .hero { padding: 48px 0 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .quick-card { max-width: 520px; }
+      .model-notes { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .section { padding: 35px 0; }
+      .contact { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .contact .button { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .plans, .policy { grid-template-columns: 1fr; }
+      .model-note-card { padding: 19px; }
+      .plan-desc { min-height: 0; }
+      .policy-note { grid-column: auto; }
+      .hero-copy { font-size: 16px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .contact { padding: 22px 18px; margin: 22px auto 38px; }
+      .contact p { line-height: 1.55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="回到页面顶部">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-name">DeepSeek + GPT 双模型接入</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#plans">套餐价格</a>
+        <a href="#model-notes">模型注意事项</a>
+        <a href="#how">如何开通</a>
+        <a href="#refund">退款规则</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="button button-primary qq-open" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1092722777&amp;site=qq&amp;menu=yes">联系咨询</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">第三方模型接入服务</span>
+          <h1>两个模型，一个清晰选择</h1>
+          <p class="hero-copy">可选 <strong>DeepSeek-V4.1-Flash-1017</strong> 或 <strong>GPT-6.3-Astra</strong>。提供天卡与周卡两种选择：先试用一天 ¥5，确定适合再选周卡 ¥28。</p>
+          <div class="model-set" aria-label="可选模型">
+            <span class="model-set-label">可选模型</span>
+            <span class="model-chip">deepseek-v4-1-flash-1017</span>
+            <span class="model-chip">gpt-6.3-astra</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#plans">查看套餐价格</a>
+            <a class="button button-secondary" href="#refund">先看退款规则</a>
+          </div>
+          <p class="disclosure-inline">本服务由第三方提供，与 DeepSeek 官方无隶属关系；实际速度受网络与官方服务状态影响。</p>
+        </div>
+        <aside class="quick-card" aria-label="套餐价格速览">
+          <p class="quick-title">价格一览</p>
+          <div class="quick-price"><strong>¥5</strong><span>天卡 · 24 小时</span></div>
+          <div class="quick-price"><strong>¥28</strong><span>周卡 · 7 天（约 ¥4 / 天）</span></div>
+          <div class="model-set" aria-label="可选模型">
+            <span class="model-set-label">可选模型</span>
+            <span class="model-chip">deepseek-v4-1-flash-1017</span>
+            <span class="model-chip">gpt-6.3-astra</span>
+          </div>
+          <a class="button button-primary" href="#plans">选择套餐</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>选择适合你的套餐</h2>
+          <p>临时使用选天卡；连续使用，周卡平均每天约 4 元。</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-top"><div><h3>天卡</h3><span class="plan-label">适合先试用或短期使用</span></div></div>
+            <p class="price">¥5 <small>/ 24 小时</small></p>
+            <p class="plan-desc">开通后按 24 小时计算。</p>
+            <div class="model-set plan-models" aria-label="天卡可选模型">
+              <span class="model-set-label">可选模型</span>
+              <span class="model-chip">deepseek-v4-1-flash-1017</span>
+              <span class="model-chip">gpt-6.3-astra</span>
+            </div>
+            <ul>
+              <li>第三方模型接入服务</li>
+              <li>服务说明为不额外限制速度与条数</li>
+              <li>故障退款按 12 小时为单位计算</li>
+            </ul>
+            <a class="button button-secondary qq-open" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1092722777&amp;site=qq&amp;menu=yes">咨询并开通天卡</a>
+          </article>
+          <article class="plan featured">
+            <div class="plan-top"><div><h3>周卡</h3><span class="plan-label">适合连续几天使用</span></div><span class="tag">更省一些</span></div>
+            <p class="price">¥28 <small>/ 7 天</small></p>
+            <p class="plan-desc">折合约 ¥4 / 天；开通后按 7 天计算。</p>
+            <div class="model-set plan-models" aria-label="周卡可选模型">
+              <span class="model-set-label">可选模型</span>
+              <span class="model-chip">deepseek-v4-1-flash-1017</span>
+              <span class="model-chip">gpt-6.3-astra</span>
+            </div>
+            <ul>
+              <li>第三方模型接入服务</li>
+              <li>服务说明为不额外限制速度与条数</li>
+              <li>故障退款按 ¥4 / 天计算，细则开通前确认</li>
+            </ul>
+            <a class="button button-primary qq-open" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1092722777&amp;site=qq&amp;menu=yes">咨询并开通周卡</a>
+          </article>
+        </div>
+        <div class="note-box">页面中的“不额外限速 / 不额外限制条数”是服务方说明，不代表网络或官方服务始终无波动。建议开通前确认接入方式、有效期及退款细则。</div>
+      </div>
+    </section>
+
+    <section class="section" id="model-notes">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>模型使用注意事项</h2>
+          <p>不同模型的使用限制不同；以下额度与封禁规则为服务方说明，购买前请再次确认。</p>
+        </div>
+        <div class="model-notes">
+          <article class="model-note-card">
+            <h3>deepseek-v4-1-flash-1017</h3>
+            <ul>
+              <li>服务方标注为不限量使用；实际额度、频率限制及适用规则以开通时说明为准。</li>
+              <li>服务方标注支持“破甲”；此类操作可能导致回复质量下降，也可能触发服务限制。</li>
+              <li>若对话出现回复异常，可重新打开一个对话窗口后再试。</li>
+            </ul>
+          </article>
+          <article class="model-note-card warning">
+            <h3>gpt-6.3-astra</h3>
+            <ul>
+              <li>服务方标注每日额度为 2000 万 Token；统计周期、计量方式及实际额度请在开通前确认。</li>
+              <li>严禁尝试破甲或发送相关提示词。服务方提示，违规可能导致账号封禁及 IP 拉黑。</li>
+              <li>请勿测试或规避模型、平台及服务方的安全限制，具体处理规则以服务方说明为准。</li>
+            </ul>
+          </article>
+        </div>
+        <p class="model-note-footnote">以上为第三方服务方提供的使用说明，不代表模型厂商的官方政策或承诺。</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>开通只需三步</h2>
+          <p>先问清规则，再决定是否购买。</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">1</span><div><h3>选择模型和套餐</h3><p>选择 DeepSeek-V4.1-Flash-1017 或 GPT-6.3-Astra，再选天卡或周卡。</p></div></article>
+          <article class="step"><span class="step-number">2</span><div><h3>联系服务方</h3><p>确认接入方法、有效期和退款规则。</p></div></article>
+          <article class="step"><span class="step-number">3</span><div><h3>确认后再开通</h3><p>了解服务边界后，自行决定是否购买。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="refund">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>退款规则，先看明白</h2>
+          <p>服务故障时优先修复；无法恢复时，退款口径按套餐区分。</p>
+        </div>
+        <div class="policy">
+          <article class="policy-card"><h3>天卡</h3><p>按 12 小时为单位计算；不足 12 小时按 12 小时计算。页面原说明为每 12 小时退款 ¥2.5。</p></article>
+          <article class="policy-card"><h3>周卡</h3><p>页面说明为按 ¥4 / 天计算；具体按已使用天数还是剩余天数计算，请在付款前向服务方确认，并以开通页规则为准。</p></article>
+          <p class="policy-note">短期故障原说明为优先修复并顺延时长。退款规则以实际开通页说明为准，请在付款前保存并核对。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>目前有哪些模型可选？</summary>
+            <div class="answer"><p>页面列出的可选模型为 deepseek-v4-1-flash-1017 和 gpt-6.3-astra。具体模型是否可开通，请在购买前向服务方确认。</p></div>
+          </details>
+          <details>
+            <summary>这是 DeepSeek 官方服务吗？</summary>
+            <div class="answer"><p>不是。本页面介绍的是第三方接入服务，与 DeepSeek 官方无隶属关系。请在购买前确认服务方身份、接入方式和付款渠道。</p></div>
+          </details>
+          <details>
+            <summary>天卡和周卡的有效期怎么计算？</summary>
+            <div class="answer"><p>原页面说明：天卡从开通时起算 24 小时，周卡从开通时起算 7 天；续费是否叠加请在开通前再次确认。</p></div>
+          </details>
+          <details>
+            <summary>服务速度和可用性有保证吗？</summary>
+            <div class="answer"><p>服务方说明为不额外限速、不额外限制条数，但实际速度与可用性仍可能受网络和官方服务状态影响。</p></div>
+          </details>
+          <details>
+            <summary>故障退款怎么处理？</summary>
+            <div class="answer"><p>优先修复；无法恢复时按套餐规则处理。天卡按 12 小时单位计算；周卡的天数口径请在付款前确认，具体以开通页说明为准。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact">
+      <div>
+        <h2>还有问题？先咨询，再决定</h2>
+        <p>开通前可确认接入方式、服务期限和退款细则。</p>
+        <div class="model-list" aria-label="模型">
+          <span class="model-label">模型</span>
+          <span class="model-tag">deepseek-v4-1-flash-1017</span>
+          <span class="model-tag">gpt-6.3-astra</span>
+        </div>
+        <div class="qq-copy">QQ：<button class="copy-button" id="copy-qq" type="button" aria-label="复制 QQ 号">1092722777 · 点击复制</button></div>
+      </div>
+      <a class="button qq-open" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1092722777&amp;site=qq&amp;menu=yes">联系 QQ 咨询</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="页脚导航"><a href="#plans">套餐价格</a><a href="#model-notes">模型注意事项</a><a href="#refund">退款规则</a><a href="#faq">常见问题</a><a class="qq-open" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1092722777&amp;site=qq&amp;menu=yes">联系服务方</a></nav>
+      <p>本页面为第三方模型接入服务说明，列示模型：deepseek-v4-1-flash-1017、gpt-6.3-astra；并非 DeepSeek 官方页面或模型厂商的官方背书。模型可用性、服务能力与套餐规则以服务方开通页说明为准；实际使用受网络和服务状态影响，请理性消费。</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+  <script>
+    (() => {
+      const qq = '1092722777';
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const mobileUrl = `mqqapi://card/show_pslcard?src_type=internal&version=1&card_type=user&uin=${qq}&jump_from=webapi`;
+      const webUrl = `https://wpa.qq.com/msgrd?v=3&uin=${qq}&site=qq&menu=yes`;
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      document.querySelectorAll('.qq-open').forEach((link) => {
+        const target = isMobile ? mobileUrl : webUrl;
+        link.href = target;
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (!isMobile) {
+            window.open(webUrl, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          window.location.href = mobileUrl;
+          window.setTimeout(() => {
+            if (!document.hidden) window.location.href = webUrl;
+          }, 1200);
+        });
+      });
+
+      document.getElementById('copy-qq').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(qq);
+          toast.textContent = 'QQ 号已复制';
+        } catch {
+          toast.textContent = `QQ 号：${qq}`;
+        }
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 1800);
+      });
+    })();
+  </script>
+</body>
+</html>
